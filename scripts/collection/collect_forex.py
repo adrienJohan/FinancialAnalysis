@@ -14,11 +14,11 @@ def collect_forex_data(pair, start="2025-01-06", end="2025-04-06", interval="1h"
         print(f"Erreur pour {pair}: {e}")
         return None
 
-# Dossier de sortie
+
 output_dir = "../../data/raw/forex/"
 os.makedirs(output_dir, exist_ok=True)
 
-# Liste des paires Forex (remplace XAUUSD=X par GC=F pour l'or)
+
 forex_pairs = ['EURUSD=X', 'USDJPY=X', 'USDCHF=X', 'GC=F']
 for pair in forex_pairs:
     print(f"Collecte pour {pair}...")
