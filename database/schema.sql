@@ -1,60 +1,49 @@
-USE fletdb;
 
 CREATE TABLE Prices (
-    price_id INT AUTO_INCREMENT PRIMARY KEY,
+    price_id SERIAL PRIMARY KEY,
     ticker VARCHAR(10) NOT NULL,
-    timestamp DATETIME NOT NULL,
-    open DECIMAL(15,2),
-    high DECIMAL(15,2),
-    low DECIMAL(15,2),
-    close DECIMAL(15,2),
-    volume DECIMAL(15,2),
-    volume_from DECIMAL(15,2),
-    INDEX idx_ticker (ticker),
-    INDEX idx_timestamp (timestamp)
+    timestamp TIMESTAMP NOT NULL,
+    open NUMERIC(20,6),
+    high NUMERIC(20,6),
+    low NUMERIC(20,6),
+    close NUMERIC(20,6),
+    volume NUMERIC(20,2),
+    CONSTRAINT idx_ticker_timestamp UNIQUE (ticker, timestamp)
 );
 
-CREATE TABLE News (
-    news_id INT AUTO_INCREMENT PRIMARY KEY,
-    ticker VARCHAR(10) NOT NULL,
-    timestamp DATETIME NOT NULL,
-    title VARCHAR(255) NOT NULL,
-    description TEXT,
-    source VARCHAR(50),
-    INDEX idx_ticker (ticker),
-    INDEX idx_timestamp (timestamp)
-);
-
-CREATE TABLE PriceNews (
-    price_id INT NOT NULL,
-    news_id INT NOT NULL,
-    PRIMARY KEY (price_id, news_id),
-    FOREIGN KEY (price_id) REFERENCES Prices(price_id) ON DELETE CASCADE,
-    FOREIGN KEY (news_id) REFERENCES News(news_id) ON DELETE CASCADE,
-    INDEX idx_price_id (price_id),
-    INDEX idx_news_id (news_id)
-);
 
 CREATE TABLE ForexData (
-    forex_id INT AUTO_INCREMENT PRIMARY KEY,
-    pair VARCHAR(10) NOT NULL,
-    timestamp DATETIME NOT NULL,
-    open DECIMAL(15,6),
-    high DECIMAL(15,6),
-    low DECIMAL(15,6),
-    rate DECIMAL(15,6),
-    INDEX idx_pair (pair),
-    INDEX idx_timestamp (timestamp)
+    forex_id SERIAL PRIMARY KEY,
+    pair VARCHAR(20) NOT NULL,
+    timestamp TIMESTAMP NOT NULL,
+    open NUMERIC(15,6),
+    high NUMERIC(15,6),
+    low NUMERIC(15,6),
+    rate NUMERIC(15,6),
+    CONSTRAINT idx_pair_timestamp UNIQUE (pair, timestamp)
 );
 
+
 CREATE TABLE EconomicData (
-    timestamp DATE PRIMARY KEY,
-    inflation_rate DECIMAL(5,2),
-    interest_rate DECIMAL(5,2),
-    unemployment_rate DECIMAL(5,2),
-    treasury_10y DECIMAL(5,2),
-    treasury_2y DECIMAL(5,2),
-    yield_spread_10y_2y DECIMAL(5,2),
-    usd_aud_rate DECIMAL(5,2),
-    INDEX idx_timestamp (timestamp)
+    timestamp TIMESTAMP PRIMARY KEY,
+    inflation_rate NUMERIC(5,2),
+    interest_rate NUMERIC(5,2),
+    unemployment_rate NUMERIC(5,2),
+    treasury_10y NUMERIC(5,2),
+    treasury_2y NUMERIC(5,2),
+    usd_aud_rate NUMERIC(5,2),
+    yield_spread_10y_2y NUMERIC(5,2)
 );
+
+
+CREATE INDEX idx_prices_ticker ON Prices (ticker);
+CREATE INDEX idx_prices_timestamp ON Prices (timestamp);
+CREATE INDEX idx_forex_pair ON ForexData (pair);
+CREATE INDEX idx_forex_timestamp ON ForexData (timestamp);
+CREATE INDEX idx_economic_timestamp ON EconomicData (timestamp);
+
+
+
+
+
+
